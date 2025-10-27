@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>9 Diferencias Δ y Δ₁₂ (rezagos y estabilización) | Propuesta — Series de Tiempo (Kaggle: Australia Monthly Retail Turnover)</title>
+  <meta name="description" content="9 Diferencias Δ y Δ₁₂ (rezagos y estabilización) | Propuesta — Series de Tiempo (Kaggle: Australia Monthly Retail Turnover)" />
+  <meta name="generator" content="bookdown 0.45 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="9 Diferencias Δ y Δ₁₂ (rezagos y estabilización) | Propuesta — Series de Tiempo (Kaggle: Australia Monthly Retail Turnover)" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="9 Diferencias Δ y Δ₁₂ (rezagos y estabilización) | Propuesta — Series de Tiempo (Kaggle: Australia Monthly Retail Turnover)" />
+  
+  
+  
+
+<meta name="author" content="Edgar Esteban Grajales, Kassandra Mendoza-Sarmiento y Paula Tovar Ríos" />
+
+
+<meta name="date" content="2025-10-26" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="estacionalidad-y-rezagos-seasonplot-subseries-acf-y-descomposición.html"/>
+<link rel="next" href="conclusiones.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">📊 Series de Tiempo - Kaggle Retail Turnover</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="introducción.html"><a href="introducción.html"><i class="fa fa-check"></i><b>1</b> Introducción</a></li>
+<li class="chapter" data-level="2" data-path="propuesta-de-información-a-pronosticar.html"><a href="propuesta-de-información-a-pronosticar.html"><i class="fa fa-check"></i><b>2</b> Propuesta de información a pronosticar</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="propuesta-de-información-a-pronosticar.html"><a href="propuesta-de-información-a-pronosticar.html#tema-y-base-de-datos"><i class="fa fa-check"></i><b>2.1</b> <strong>Tema y base de datos</strong></a></li>
+<li class="chapter" data-level="2.2" data-path="propuesta-de-información-a-pronosticar.html"><a href="propuesta-de-información-a-pronosticar.html#importancia-y-valor-agregado"><i class="fa fa-check"></i><b>2.2</b> <strong>Importancia y valor agregado</strong></a></li>
+<li class="chapter" data-level="2.3" data-path="propuesta-de-información-a-pronosticar.html"><a href="propuesta-de-información-a-pronosticar.html#alcance-propuesto"><i class="fa fa-check"></i><b>2.3</b> <strong>Alcance propuesto</strong></a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="conclusiones-unidad-1.html"><a href="conclusiones-unidad-1.html"><i class="fa fa-check"></i><b>3</b> Conclusiones Unidad 1</a></li>
+<li class="chapter" data-level="4" data-path="descripción-y-justificación-del-conjunto-de-datos.html"><a href="descripción-y-justificación-del-conjunto-de-datos.html"><i class="fa fa-check"></i><b>4</b> Descripción y justificación del conjunto de datos</a></li>
+<li class="chapter" data-level="5" data-path="preparación-y-filtrado-de-datos-serie-total-mensual.html"><a href="preparación-y-filtrado-de-datos-serie-total-mensual.html"><i class="fa fa-check"></i><b>5</b> Preparación y filtrado de datos: serie total mensual</a></li>
+<li class="chapter" data-level="6" data-path="construcción-de-la-serie-temporal.html"><a href="construcción-de-la-serie-temporal.html"><i class="fa fa-check"></i><b>6</b> Construcción de la serie temporal</a></li>
+<li class="chapter" data-level="7" data-path="promedios-móviles-smaema-y-análisis-de-tendencia.html"><a href="promedios-móviles-smaema-y-análisis-de-tendencia.html"><i class="fa fa-check"></i><b>7</b> Promedios móviles (SMA/EMA) y análisis de tendencia</a></li>
+<li class="chapter" data-level="8" data-path="estacionalidad-y-rezagos-seasonplot-subseries-acf-y-descomposición.html"><a href="estacionalidad-y-rezagos-seasonplot-subseries-acf-y-descomposición.html"><i class="fa fa-check"></i><b>8</b> Estacionalidad y rezagos (seasonplot, subseries, ACF y descomposición)</a></li>
+<li class="chapter" data-level="9" data-path="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html"><i class="fa fa-check"></i><b>9</b> Diferencias Δ y Δ₁₂ (rezagos y estabilización)</a></li>
+<li class="chapter" data-level="10" data-path="conclusiones.html"><a href="conclusiones.html"><i class="fa fa-check"></i><b>10</b> Conclusiones</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/paolat87/1_Act_Series_de_tiempo_Bookdown" target="_blank">🌐 Publicado con bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Propuesta — Series de Tiempo (Kaggle: Australia Monthly Retail Turnover)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="diferencias-δ-y-δ₁₂-rezagos-y-estabilización" class="section level1 hasAnchor" number="9">
+<h1><span class="header-section-number">9</span> Diferencias Δ y Δ₁₂ (rezagos y estabilización)<a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#diferencias-δ-y-δ₁₂-rezagos-y-estabilización" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Nuestro objetivo es mostrar cómo la primera diferencia (Δ) y la diferencia estacional (Δ₁₂) remueven tendencia y estacionalidad, respectivamente, y comprobarlo visualmente y con ACF.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-1" tabindex="-1"></a><span class="co"># === Diferencias Δ y Δ₁₂ ===</span></span>
+<span id="cb33-2"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2); <span class="fu">library</span>(dplyr); <span class="fu">library</span>(forecast); <span class="fu">library</span>(knitr)</span>
+<span id="cb33-3"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-3" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-4" tabindex="-1"></a><span class="co"># 6.1 Construcción de diferencias</span></span>
+<span id="cb33-5"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-5" tabindex="-1"></a>ts_d1   <span class="ot">&lt;-</span> <span class="fu">diff</span>(ts_y, <span class="at">lag =</span> <span class="dv">1</span>)          <span class="co"># Δ x_t = x_t - x_{t-1}</span></span>
+<span id="cb33-6"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-6" tabindex="-1"></a>ts_d12  <span class="ot">&lt;-</span> <span class="fu">diff</span>(ts_y, <span class="at">lag =</span> <span class="dv">12</span>)         <span class="co"># Δ₁₂ x_t = x_t - x_{t-12}</span></span>
+<span id="cb33-7"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-7" tabindex="-1"></a>ts_d1d12 <span class="ot">&lt;-</span> <span class="fu">diff</span>(ts_d12, <span class="at">lag =</span> <span class="dv">1</span>)       <span class="co"># Δ(Δ₁₂ x_t)  -&gt; candidata a estacionaria</span></span>
+<span id="cb33-8"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-8" tabindex="-1"></a></span>
+<span id="cb33-9"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-9" tabindex="-1"></a><span class="co"># Pasar a data.frames para graficar con ggplot</span></span>
+<span id="cb33-10"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-10" tabindex="-1"></a>as_df <span class="ot">&lt;-</span> <span class="cf">function</span>(z) <span class="fu">data.frame</span>(</span>
+<span id="cb33-11"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-11" tabindex="-1"></a>  <span class="at">fecha =</span> <span class="fu">as.Date</span>(<span class="fu">time</span>(z), <span class="at">origin =</span> <span class="st">&quot;1970-01-01&quot;</span>),</span>
+<span id="cb33-12"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-12" tabindex="-1"></a>  <span class="at">valor =</span> <span class="fu">as.numeric</span>(z)</span>
+<span id="cb33-13"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-13" tabindex="-1"></a>)</span>
+<span id="cb33-14"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-14" tabindex="-1"></a></span>
+<span id="cb33-15"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-15" tabindex="-1"></a>df_d1    <span class="ot">&lt;-</span> <span class="fu">as_df</span>(ts_d1)</span>
+<span id="cb33-16"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-16" tabindex="-1"></a>df_d12   <span class="ot">&lt;-</span> <span class="fu">as_df</span>(ts_d12)</span>
+<span id="cb33-17"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-17" tabindex="-1"></a>df_d1d12 <span class="ot">&lt;-</span> <span class="fu">as_df</span>(ts_d1d12)</span>
+<span id="cb33-18"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-18" tabindex="-1"></a></span>
+<span id="cb33-19"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-19" tabindex="-1"></a><span class="co"># 6.2 Figuras de las diferencias</span></span>
+<span id="cb33-20"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-20" tabindex="-1"></a>g_base <span class="ot">&lt;-</span> <span class="cf">function</span>(dat, titulo, subtit, ylab){</span>
+<span id="cb33-21"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-21" tabindex="-1"></a>  <span class="fu">ggplot</span>(dat, <span class="fu">aes</span>(fecha, valor)) <span class="sc">+</span></span>
+<span id="cb33-22"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-22" tabindex="-1"></a>    <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">&quot;#0072B2&quot;</span>, <span class="at">linewidth =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb33-23"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-23" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> titulo, <span class="at">subtitle =</span> subtit, <span class="at">x =</span> <span class="st">&quot;Tiempo&quot;</span>, <span class="at">y =</span> ylab) <span class="sc">+</span></span>
+<span id="cb33-24"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-24" tabindex="-1"></a>    <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb33-25"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-25" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb33-26"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-26" tabindex="-1"></a>      <span class="at">plot.title    =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">&quot;bold&quot;</span>, <span class="at">size =</span> <span class="dv">13</span>, <span class="at">color =</span> <span class="st">&quot;#333&quot;</span>),</span>
+<span id="cb33-27"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-27" tabindex="-1"></a>      <span class="at">plot.subtitle =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">10</span>, <span class="at">color =</span> <span class="st">&quot;#555&quot;</span>),</span>
+<span id="cb33-28"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-28" tabindex="-1"></a>      <span class="at">axis.title.y  =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">&quot;#0072B2&quot;</span>, <span class="at">face =</span> <span class="st">&quot;bold&quot;</span>),</span>
+<span id="cb33-29"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-29" tabindex="-1"></a>      <span class="at">panel.border  =</span> <span class="fu">element_rect</span>(<span class="at">color =</span> <span class="st">&quot;#ccc&quot;</span>)</span>
+<span id="cb33-30"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-30" tabindex="-1"></a>    )</span>
+<span id="cb33-31"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-31" tabindex="-1"></a>}</span>
+<span id="cb33-32"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-32" tabindex="-1"></a></span>
+<span id="cb33-33"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-33" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">g_base</span>(df_d1,</span>
+<span id="cb33-34"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-34" tabindex="-1"></a>             <span class="st">&quot;Figura 7. Primera diferencia (Δ)&quot;</span>,</span>
+<span id="cb33-35"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-35" tabindex="-1"></a>             <span class="st">&quot;Elimina gran parte de la tendencia (serie con media más estable).&quot;</span>,</span>
+<span id="cb33-36"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb33-36" tabindex="-1"></a>             <span class="fu">expression</span>(Delta<span class="sc">~</span>x[t])))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb34-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">g_base</span>(df_d12,</span>
+<span id="cb34-2"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb34-2" tabindex="-1"></a>             <span class="st">&quot;Figura 8. Diferencia estacional (Δ₁₂)&quot;</span>,</span>
+<span id="cb34-3"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb34-3" tabindex="-1"></a>             <span class="st">&quot;Elimina el patrón anual repetitivo (estacionalidad).&quot;</span>,</span>
+<span id="cb34-4"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb34-4" tabindex="-1"></a>             <span class="fu">expression</span>(Delta[<span class="dv">12</span>]<span class="sc">~</span>x[t])))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-7-2.png" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb35-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">g_base</span>(df_d1d12,</span>
+<span id="cb35-2"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb35-2" tabindex="-1"></a>             <span class="st">&quot;Figura 9. Diferencia combinada Δ·Δ₁₂&quot;</span>,</span>
+<span id="cb35-3"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb35-3" tabindex="-1"></a>             <span class="st">&quot;Primero diferencia estacional, luego primera diferencia → candidata a estacionaria.&quot;</span>,</span>
+<span id="cb35-4"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb35-4" tabindex="-1"></a>             <span class="fu">expression</span>(Delta<span class="sc">~</span>Delta[<span class="dv">12</span>]<span class="sc">~</span>x[t])))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-7-3.png" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-1" tabindex="-1"></a><span class="co"># 6.3 ACF de las diferencias (para confirmar)</span></span>
+<span id="cb36-2"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-2" tabindex="-1"></a>acf_pl <span class="ot">&lt;-</span> <span class="cf">function</span>(z, titulo){</span>
+<span id="cb36-3"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-3" tabindex="-1"></a>  <span class="fu">ggAcf</span>(z) <span class="sc">+</span></span>
+<span id="cb36-4"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-4" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> titulo, <span class="at">x =</span> <span class="st">&quot;Rezago (meses)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Correlación&quot;</span>) <span class="sc">+</span></span>
+<span id="cb36-5"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-5" tabindex="-1"></a>    <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb36-6"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-6" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb36-7"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-7" tabindex="-1"></a>      <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">&quot;bold&quot;</span>, <span class="at">size =</span> <span class="dv">13</span>, <span class="at">color =</span> <span class="st">&quot;#333&quot;</span>),</span>
+<span id="cb36-8"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-8" tabindex="-1"></a>      <span class="at">panel.border =</span> <span class="fu">element_rect</span>(<span class="at">color =</span> <span class="st">&quot;#ccc&quot;</span>)</span>
+<span id="cb36-9"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-9" tabindex="-1"></a>    )</span>
+<span id="cb36-10"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-10" tabindex="-1"></a>}</span>
+<span id="cb36-11"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb36-11" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">acf_pl</span>(ts_d1,   <span class="st">&quot;Figura 10. ACF de Δ&quot;</span>))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-7-4.png" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb37-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">acf_pl</span>(ts_d12,  <span class="st">&quot;Figura 11. ACF de Δ₁₂&quot;</span>))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-7-5.png" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb38-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">acf_pl</span>(ts_d1d12,<span class="st">&quot;Figura 12. ACF de Δ·Δ₁₂&quot;</span>))</span></code></pre></div>
+<p><img src="index_files/figure-html/unnamed-chunk-7-6.png" width="768" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-1" tabindex="-1"></a><span class="co"># 6.4 (Opcional) Mini-tabla de varianzas para mostrar estabilización</span></span>
+<span id="cb39-2"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-2" tabindex="-1"></a>stab_tbl <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb39-3"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-3" tabindex="-1"></a>  <span class="at">Serie =</span> <span class="fu">c</span>(<span class="st">&quot;Nivel&quot;</span>, <span class="st">&quot;Δ&quot;</span>, <span class="st">&quot;Δ₁₂&quot;</span>, <span class="st">&quot;Δ·Δ₁₂&quot;</span>),</span>
+<span id="cb39-4"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-4" tabindex="-1"></a>  <span class="at">Varianza =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">var</span>(ts_y, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb39-5"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-5" tabindex="-1"></a>                     <span class="fu">var</span>(ts_d1, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb39-6"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-6" tabindex="-1"></a>                     <span class="fu">var</span>(ts_d12, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb39-7"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-7" tabindex="-1"></a>                     <span class="fu">var</span>(ts_d1d12, <span class="at">na.rm=</span><span class="cn">TRUE</span>)), <span class="dv">2</span>)</span>
+<span id="cb39-8"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-8" tabindex="-1"></a>)</span>
+<span id="cb39-9"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-9" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(stab_tbl,</span>
+<span id="cb39-10"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-10" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">&quot;Tabla 6. Varianza por transformación: evidencia de estabilización tras diferenciar.&quot;</span>,</span>
+<span id="cb39-11"><a href="diferencias-δ-y-δ₁₂-rezagos-y-estabilización.html#cb39-11" tabindex="-1"></a>             <span class="at">align =</span> <span class="st">&quot;c&quot;</span>)</span></code></pre></div>
+<table>
+<caption><span id="tab:unnamed-chunk-7">Table 9.1: </span>Tabla 6. Varianza por transformación: evidencia de estabilización tras diferenciar.</caption>
+<thead>
+<tr class="header">
+<th align="center">Serie</th>
+<th align="center">Varianza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="center">Nivel</td>
+<td align="center">195743309.0</td>
+</tr>
+<tr class="even">
+<td align="center">Δ</td>
+<td align="center">11128031.5</td>
+</tr>
+<tr class="odd">
+<td align="center">Δ₁₂</td>
+<td align="center">505792.5</td>
+</tr>
+<tr class="even">
+<td align="center">Δ·Δ₁₂</td>
+<td align="center">379212.2</td>
+</tr>
+</tbody>
+</table>
+<p>Δ (Figura 7): remueve la tendencia, acercando la serie a media estable, aunque mantiene restos estacionales.</p>
+<p>Δ₁₂ (Figura 8): remueve la estacionalidad anual (patrón de 12 meses), pero aún puede persistir una deriva de largo plazo.</p>
+<p>Δ·Δ₁₂ (Figura 9): combinando ambas se obtiene una serie candidata a estacionaria; las ACF (Figuras 10–12) muestran que los picos estacionales se reducen drásticamente y la dependencia a largo plazo se atenúa.</p>
+<p>Tabla 6: la varianza disminuye tras diferenciar, lo que apoya la estabilización.</p>
+<p>Para modelar esta serie con enfoques ARIMA estacionales, una especificación (d = 1, D = 1, m = 12) es un punto de partida razonable, sujeto a verificación con diagnósticos formales (AICc, pruebas de raíz unitaria y residuales del modelo).</p>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="estacionalidad-y-rezagos-seasonplot-subseries-acf-y-descomposición.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="conclusiones.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": false,
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>
